@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Júlia 💖</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #330000; /* fundo vinho */
+    color: #fff;
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    margin-top: 30px;
+    color: #ff99cc; /* rosa */
+    font-size: 1.8rem;
+  }
+
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    gap: 30px;
+  }
+
+  .photo-card {
+    background: #330000; /* vinho mais escuro */
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 350px;
+    overflow: hidden;
+    transition: transform 0.3s, opacity 0.8s, transform 0.8s;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .photo-card.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .photo-card:hover {
+    transform: scale(1.05);
+  }
+
+  .photo-card img {
+    width: 100%;
+    display: block;
+    height: auto;
+  }
+
+  .photo-card p {
+    padding: 15px;
+    font-size: 1rem;
+    color: #ff99cc;
+    line-height: 1.6;
+  }
+
+  .heart {
+    position: fixed;
+    bottom: -20px;
+    color: #ff99cc;
+    font-size: 24px;
+    animation: float 6s linear infinite;
+    opacity: 0.8;
+    z-index: 9999;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 0.8; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+  }
+
+  #playBtn {
+    font-size: 18px;
+    padding: 10px 20px;
+    margin: 15px;
+    cursor: pointer;
+    background-color: #ff99cc;
+    border: none;
+    border-radius: 10px;
+    color: #330000;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  #playBtn:hover {
+    background-color: #ffb3d9;
+  }
+
+  @media (max-width: 600px) {
+    h1 {
+      font-size: 1.4rem;
+    }
+    .photo-card p {
+      font-size: 0.95rem;
+      padding: 12px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Para Júlia 💖</h1>
+
+<button id="playBtn">Clique para ouvir a música e aumente o volume 🎵</button>
+
+<div class="gallery">
+  <div class="photo-card">
+    <img src="foto2.jpg" alt="Foto 1">
+    <p>E se eu te olhar cem vezes, acredite: em cada uma delas, estarei me apaixonando um pouco mais.<br><br>
+    Sua presença é a mais bela dádiva que a vida me ofereceu.<br>
+    Tu es incroyable, mon ange ! Tu es spécial pour moi. ❤️</p>
+  </div>
+
+  <div class="photo-card">
+    <img src="foto3.jpg" alt="Foto 2">
+    <p>Espero que você saiba que não existe ninguém por aí que chame minha atenção do jeito que você chama.<br>
+    Não há ninguém que consiga me manter acordado a noite toda e ocupar meus pensamentos o dia inteiro como você. 😍</p>
+  </div>
+
+  <div class="photo-card">
+    <img src="foto4.jpg" alt="Foto 3">
+    <p>Seu nome é minha palavra favorita,<br>
+    sua voz é o meu som preferido,<br>
+    seus olhos são o espelho onde eu me encontro,<br>
+    seus braços, o abrigo que sempre procuro,<br>
+    e o seu amor… é o meu sentimento favorito.<br><br>
+    Espero que o sorriso em seu rosto permaneça para sempre,<br>
+    porque é uma das coisas mais lindas que eu já vi.<br><br>
+    Em frente, quero tocar o seu nome — só pra falar de amor. ❤️💕</p>
+  </div>
+</div>
+
+<audio id="musica" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+  Seu navegador não suporta áudio.
+</audio>
+
+<script>
+  const btn = document.getElementById('playBtn');
+  const audio = document.getElementById('musica');
+
+  btn.addEventListener('click', () => {
+    audio.play();
+    btn.style.display = 'none';
+  });
+
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '💗';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = Math.random() * 25 + 15 + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  setInterval(createHeart, 300);
+
+  const cards = document.querySelectorAll('.photo-card');
+  cards.forEach((card, i) => {
+    setTimeout(() => card.classList.add('show'), i * 400); // 400ms de diferença entre cada
+  });
+</script>
+
+</body>
+</html>
